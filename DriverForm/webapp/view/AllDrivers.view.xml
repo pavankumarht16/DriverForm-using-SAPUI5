@@ -1,0 +1,143 @@
+<mvc:View
+  controllerName="driver.app.controller.AllDrivers"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:layout="sap.ui.layout"
+  xmlns:core="sap.ui.core"
+  displayBlock="true"
+>
+  <App id="app">
+    <pages>
+      <Page title="All Drivers" showNavButton="true" navButtonPress="onNavBack" enableScrolling="true">
+        <content>
+          <!-- Top Toolbar with Search and Add Button -->
+          <OverflowToolbar class="sapUiSmallMarginTopBottom">
+            <ToolbarSpacer />
+            <SearchField
+              liveChange="onSearch"
+              width="40%"
+              placeholder="Search drivers by name, ID, or license number"
+            />
+            <Button 
+              icon="sap-icon://add" 
+              text="Add Driver" 
+              press="onAddDriver" 
+              type="Emphasized"
+              class="sapUiSmallMarginBegin"
+            />
+          </OverflowToolbar>
+
+          <layout:Grid containerQuery="true" defaultSpan="XL12 L12 M12 S12" class="sapUiSmallMargin">
+            
+            <VBox items="{driverModel>/drivers}" class="sapUiSmallMargin">
+              <HBox class="sapUiTinyMargin driver-container" width="100%" justifyContent="SpaceBetween">
+                
+                <!-- Driver Information Section -->
+                <VBox class="driver-section sapUiSmallMarginEnd">
+                  <Title text="Driver Information" level="H2" class="section-header sapUiSmallMarginBottom"/>
+                  
+                  <VBox class="field-group">
+                    <HBox class="field-pair sapUiSmallMarginBottom">
+                      <Label text="Driver ID:" design="Bold" class="field-label"/>
+                      <Text text="{driverModel>driverId}" class="field-value"/>
+                    </HBox>
+
+                    <HBox class="field-pair sapUiSmallMarginBottom">
+                      <Label text="Name:" design="Bold" class="field-label"/>
+                      <Text text="{driverModel>firstName}" class="field-value"/>
+                    </HBox>
+                    
+                    <HBox class="field-pair sapUiSmallMarginBottom">
+                      <Label text="Mobile:" design="Bold" class="field-label"/>
+                      <Text text="{driverModel>mobile}" class="field-value"/>
+                    </HBox>
+                    
+                    <HBox class="field-pair sapUiSmallMarginBottom">
+                      <Label text="License No:" design="Bold" class="field-label"/>
+                      <Text text="{driverModel>licenseNo}" class="field-value"/>
+                    </HBox>
+                    
+                    <HBox class="field-pair">
+                      <Label text="Vehicle No:" design="Bold" class="field-label"/>
+                      <Text text="{driverModel>vehicleNo}" class="field-value"/>
+                    </HBox>
+                  </VBox>
+                </VBox>
+
+                <!-- Documents Section -->
+                <VBox class="driver-section sapUiSmallMarginEnd">
+                  <Title text="Documents" level="H2" class="section-header sapUiSmallMarginBottom"/>
+                  
+                  <VBox class="field-group">
+                    <HBox class="field-pair sapUiSmallMarginBottom">
+                      <Label text="Issued On:" design="Bold" class="field-label"/>
+                      <Text text="{driverModel>issuedOn}" class="field-value"/>
+                    </HBox>
+                    
+                    <HBox class="field-pair sapUiSmallMarginBottom">
+                      <Label text="Valid Upto:" design="Bold" class="field-label"/>
+                      <Text text="{driverModel>validUpto}" class="field-value"/>
+                    </HBox>
+                    
+                    <HBox class="field-pair">
+                      <Label text="Insurance:" design="Bold" class="field-label"/>
+                      <ObjectStatus 
+                        text="{driverModel>insurance}"
+                        state="{= ${driverModel>insurance} === 'Yes' ? 'Success' : 'Error' }"
+                        class="field-value"/>
+                    </HBox>
+                  </VBox>
+                </VBox>
+
+                <!-- Company Info Section -->
+                <VBox class="driver-section sapUiSmallMarginEnd">
+                  <Title text="Company Info" level="H2" class="section-header sapUiSmallMarginBottom"/>
+                  
+                  <VBox class="field-group">
+                    <HBox class="field-pair sapUiSmallMarginBottom">
+                      <Label text="Company:" design="Bold" class="field-label"/>
+                      <Text text="{driverModel>companyName}" class="field-value"/>
+                    </HBox>
+                    
+                    <HBox class="field-pair sapUiSmallMarginBottom">
+                      <Label text="Email:" design="Bold" class="field-label"/>
+                      <Text text="{driverModel>email}" class="field-value"/>
+                    </HBox>
+                    
+                    <HBox class="field-pair sapUiSmallMarginBottom">
+                      <Label text="Country:" design="Bold" class="field-label"/>
+                      <Text text="{driverModel>country}" class="field-value"/>
+                    </HBox>
+                    
+                    <HBox class="field-pair">
+                      <Label text="State:" design="Bold" class="field-label"/>
+                      <Text text="{driverModel>state}" class="field-value"/>
+                    </HBox>
+                  </VBox>
+                </VBox>
+
+                <VBox class="buttons-section" justifyContent="Center" alignItems="Center">
+                  <Button 
+                    text="Edit Driver" 
+                    type="Emphasized" 
+                    press="onEditDriver" 
+                    class="sapUiSmallMarginBottom"
+                    width="150px"/>
+                  <Button 
+                    text="View Details" 
+                    press="onViewDetails"
+                    width="150px"/>
+                </VBox>
+                
+              </HBox>
+            </VBox>
+            
+          </layout:Grid>
+
+         
+
+        </content>
+      </Page>
+    </pages>
+  </App>
+</mvc:View>

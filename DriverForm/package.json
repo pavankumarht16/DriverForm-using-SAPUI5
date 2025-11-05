@@ -1,0 +1,13 @@
+{
+  "name": "driverform",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "ui5 serve",
+    "build": "ui5 build"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}

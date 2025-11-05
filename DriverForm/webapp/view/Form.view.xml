@@ -1,0 +1,165 @@
+<mvc:View xmlns:unified="sap.ui.unified"
+  controllerName="driver.app.controller.Form"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:form="sap.ui.layout.form"
+  xmlns:core="sap.ui.core"
+  xmlns:layout="sap.ui.layout"
+  displayBlock="true"
+>
+  <App id="app">
+    <pages>
+      <Page title="Driver Details Form" showNavButton="true" navButtonPress="onNavBack">
+        <content>
+          <VBox width="100%" class="sapUiSmallMargin">
+            
+            <!-- Basic Details Section -->
+            <Panel headerText="Basic Details" expandable="true" expanded="true" width="100%">
+              <content>
+                <layout:Grid defaultSpan="L6 M6 S12" containerQuery="true" vSpacing="0" hSpacing="1">
+                  
+                  <VBox>
+                    <!-- Driving License No -->
+                    <Label text="Driving License No " required="true" class="sapUiSmallMarginTop"/>
+                    <Input value="{/licenseNo}" placeholder="e.g. DL0182484455" />
+                    
+                    
+                    <!-- First Name -->
+                    <Label text="First Name " required="true" class="sapUiSmallMarginTop"/>
+                    <Input value="{/firstName}" placeholder="e.g. Suresh" />
+                    
+                    <!-- Issued On -->
+                    <Label text="Issued On " required="true" class="sapUiSmallMarginTop"/>
+                    <DatePicker value="{/issuedOn}" placeholder="dd-mm-yyyy" />
+                    
+                    <!-- Mobile Number -->
+                    <Label text="Mobile Number " required="true" class="sapUiSmallMarginTop"/>
+                    <Input value="{/mobile}" placeholder="Enter mobile number" type="Tel" />
+                    
+                    <!-- Gender -->
+                    <Label text="Gender " required="true" class="sapUiSmallMarginTop"/>
+                    <Select selectedKey="{/gender}" width="100%">
+                      <core:Item key="Male" text="Male" />
+                      <core:Item key="Female" text="Female" />
+                      <core:Item key="Other" text="Other" />
+                    </Select>
+                    
+                    <!-- Company Name -->
+                    <Label text="Company Name" class="sapUiSmallMarginTop"/>
+                    <Input value="{/companyName}" placeholder="e.g. Falcon" />
+                    
+                    <!-- Date of Joining -->
+                    <Label text="Date of Joining" class="sapUiSmallMarginTop"/>
+                    <DatePicker value="{/dateOfJoining}" placeholder="dd-mm-yyyy" />
+                  </VBox>
+
+                  <VBox>
+                    <!-- Date of Birth -->
+                    <Label text="Date of Birth " required="true" class="sapUiSmallMarginTop"/>
+                    <DatePicker value="{/dob}" placeholder="dd-mm-yyyy" />
+
+                    <!-- Last Name -->
+                    <Label text="Last Name" class="sapUiSmallMarginTop"/>
+                    <Input value="{/lastName}" placeholder="e.g. Kumar" />
+                    
+                    <!-- Valid Upto -->
+                    <Label text="Valid Upto " required="true" class="sapUiSmallMarginTop"/>
+                    <DatePicker value="{/validUpto}" placeholder="dd-mm-yyyy" />
+                    
+                    <!-- Email -->
+                    <Label text="Email" class="sapUiSmallMarginTop"/>
+                    <Input value="{/email}" placeholder="e.g. suresh45@gmail.com" type="Email" />
+                    
+                    <!-- Blood Group -->
+                    <Label text="Blood Group" class="sapUiSmallMarginTop"/>
+                    <Select selectedKey="{/bloodGroup}" width="100%">
+                      <core:Item key="A+" text="A+" />
+                      <core:Item key="A-" text="A-" />
+                      <core:Item key="B+" text="B+" />
+                      <core:Item key="B-" text="B-" />
+                      <core:Item key="O+" text="O+" />
+                      <core:Item key="O-" text="O-" />
+                      <core:Item key="AB+" text="AB+" />
+                      <core:Item key="AB-" text="AB-" />
+                    </Select>
+                    
+                    <!-- Insurance Available -->
+                    <Label text="Insurance Available" class="sapUiSmallMarginTop"/>
+                    <Select selectedKey="{/insurance}" width="100%">
+                      <core:Item key="Yes" text="Yes" />
+                      <core:Item key="No" text="No" />
+                    </Select>
+                    
+                    <!-- Date of Relieving -->
+                    <Label text="Date of Relieving" class="sapUiSmallMarginTop"/>
+                    <DatePicker value="{/dateOfRelieving}" placeholder="dd-mm-yyyy" />
+                    
+                    
+                  </VBox>
+                  
+                </layout:Grid>
+                <HBox justifyContent="Center" alignItems="Center" class="sapUiMediumMarginTop">
+                <!-- Upload Driver Image -->
+                    <Label text="Upload Driver Image" class="sapUiSmallMarginTop"/>
+                    <unified:FileUploader value="{/driverImage}" placeholder="Choose Image" buttonText="Upload" />
+                </HBox>
+              </content>
+            </Panel>
+
+            <!-- Address Details Section -->
+            <Panel headerText="Address Details" expandable="true" expanded="true" width="100%" class="sapUiMediumMarginTop">
+              <content>
+                <layout:Grid defaultSpan="L6 M6 S12" containerQuery="true" vSpacing="0" hSpacing="1">
+                  
+                  <!-- Left Column Address -->
+                  <VBox>
+                    <Label text="Street" class="sapUiSmallMarginTop"/>
+                    <Input value="{/street}" placeholder="e.g. Main Street" />
+                    
+                    <Label text="House No" class="sapUiSmallMarginTop"/>
+                    <Input value="{/houseNo}" placeholder="e.g. 1234" />
+                    
+                    <Label text="Country " class="sapUiSmallMarginTop" required="true"/>
+                    <Input value="{/country}" placeholder="India" />
+                    
+                    <Label text="Postal Code " class="sapUiSmallMarginTop"/>
+                    <Input value="{/postalCode}" placeholder="e.g. 90001" type="Number" />
+                  </VBox>
+
+                  <VBox>
+                    <Label text="State " class="sapUiSmallMarginTop" required="true"/>
+                    <Select selectedKey="{/state}" width="100%">
+                      <core:Item key="Karnataka" text="Karnataka" />
+                      <core:Item key="Maharashtra" text="Maharashtra" />
+                      <core:Item key="Tamil Nadu" text="Tamil Nadu" />
+                      <core:Item key="Kerala" text="Kerala" />
+                    </Select>
+                    
+                    <Label text="City" class="sapUiSmallMarginTop"/>
+                    <Select selectedKey="{/city}" width="100%">
+                      <core:Item key="Bangalore" text="Bangalore" />
+                      <core:Item key="Mumbai" text="Mumbai" />
+                      <core:Item key="Chennai" text="Chennai" />
+                      <core:Item key="Kochi" text="Kochi" />
+                    </Select>
+                    
+                    <Label text="Time Zone " class="sapUiSmallMarginTop" required="true"/>
+                    <Input value="{/timeZone}" placeholder="(GMT +05:30) Indian Standard Time" />
+                  </VBox>
+                  
+                </layout:Grid>
+              </content>
+            </Panel>
+
+            <!-- Buttons -->
+            <HBox justifyContent="Center" alignItems="Center" class="sapUiMediumMarginTop">
+              <Button text="Clear" type="Reject" press="onClear" class="sapUiSmallMarginEnd" />
+              <Button text="Submit" type="Emphasized" press="onSubmit" />
+            </HBox>
+            
+          </VBox>
+        </content>
+      </Page>
+    </pages>
+  </App>
+</mvc:View>

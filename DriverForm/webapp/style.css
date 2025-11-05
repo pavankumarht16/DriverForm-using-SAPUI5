@@ -1,0 +1,282 @@
+/* Dashboard Grid */
+.dashboard-grid {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  min-height: 60vh !important;
+  padding: 2rem !important;
+}
+
+/* Card Styling */
+.dashboard-card {
+  background: #ffffff !important;
+  border-radius: 1rem !important;
+  box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.08) !important;
+  border: 1px solid #f0f0f0 !important;
+  padding: 1.5rem !important;
+  min-height: 180px !important;
+  width: 100% !important;
+  cursor: pointer !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 8px 30px 0 rgba(0, 0, 0, 0.12) !important;
+  border-color: #0070f0 !important;
+}
+
+/* For Button wrapper solution */
+.dashboard-button {
+  width: 100% !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+.dashboard-button > .sapMBtnContent {
+  width: 100% !important;
+  padding: 0 !important;
+}
+
+/* For GenericTile solution */
+.dashboard-tile {
+  width: 100% !important;
+}
+
+.dashboard-tile .sapMGT {
+  width: 100% !important;
+  min-height: 180px !important;
+}
+
+/* Card Content Styling */
+.card-title {
+  color: #1a1a1a !important;
+  font-weight: 600 !important;
+  font-size: 1.5rem !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.card-subtitle {
+  color: #666666 !important;
+  font-size: 0.9rem !important;
+  margin-bottom: 1rem !important;
+}
+
+.card-icon {
+  color: #0070f0 !important;
+}
+
+.card-number {
+  color: #0070f0 !important;
+  font-weight: 300 !important;
+  font-size: 2.5rem !important;
+  margin-right: 0.75rem !important;
+}
+
+.card-text {
+  color: #666666 !important;
+  font-size: 0.875rem !important;
+}
+
+.card-footer {
+  margin-top: auto !important;
+}
+
+/* Remove default button styling in cards */
+.dashboard-card .sapMBtnInner {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Driver List Styles */
+.driver-list-item {
+  margin-bottom: 1rem !important;
+  border-radius: 0.75rem !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1) !important;
+  border: 1px solid #e0e0e0 !important;
+  background: white !important;
+}
+
+.driver-header {
+  margin-bottom: 1rem !important;
+}
+
+.driver-name {
+  color: #1a1a1a !important;
+  margin-bottom: 0.25rem !important;
+}
+
+.driver-id {
+  color: #666 !important;
+  font-size: 0.875rem !important;
+}
+
+.driver-details-grid {
+  margin: 0 !important;
+}
+
+.section-title {
+  color: #333 !important;
+  font-size: 1rem !important;
+  margin-bottom: 0.75rem !important;
+  font-weight: 600 !important;
+}
+
+.info-label {
+  color: #666 !important;
+  font-size: 0.75rem !important;
+  font-weight: 500 !important;
+  margin-bottom: 0.25rem !important;
+}
+
+.info-value {
+  color: #1a1a1a !important;
+  font-size: 0.875rem !important;
+  font-weight: 400 !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.status-badge {
+  font-weight: 600 !important;
+  padding: 0.25rem 0.75rem !important;
+  border-radius: 1rem !important;
+}
+
+/* Empty State */
+#emptyState {
+  text-align: center !important;
+}
+
+#emptyState .sapMTitle {
+  color: #666 !important;
+  margin-bottom: 0.5rem !important;
+}
+
+#emptyState .sapMText {
+  color: #999 !important;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .driver-details-grid .sapUiGridCell {
+    margin-bottom: 1.5rem !important;
+  }
+}
+
+.align-right-button {
+  margin-right: 1rem !important;
+}
+
+.sapMListHdrTBar {
+  margin-bottom: 0 !important;
+  padding-bottom: 0.2rem !important;
+}
+
+.driver-container {
+  border: 1px solid #d1d1d1;
+  border-radius: 8px;
+  padding: 1.5rem;
+  background-color: #ffffff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.driver-section {
+  flex: 1;
+  min-width: 250px;
+  max-width: 300px;
+}
+
+.buttons-section {
+  min-width: 180px;
+  max-width: 200px;
+  padding: 1rem;
+  border-left: 1px solid #e0e0e0;
+  margin-left: 1rem;
+}
+
+.section-header {
+  color: #32363a;
+  font-size: 1.25rem;
+  font-weight: 600;
+  border-bottom: 2px solid #0070f0;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem !important;
+}
+
+.field-group {
+  min-height: 200px;
+}
+
+.field-pair {
+  display: flex;
+  align-items: center;
+  min-height: 2rem;
+}
+
+.field-label {
+  font-weight: bold;
+  color: #32363a;
+  font-size: 0.875rem;
+  min-width: 100px;
+  text-align: left;
+  margin-right: 0.5rem;
+}
+
+.field-value {
+  color: #666666;
+  font-size: 0.875rem;
+  flex: 1;
+}
+
+/* Responsive design for mobile */
+@media (max-width: 600px) {
+  .driver-container {
+    flex-direction: column;
+  }
+  
+  .driver-section, .buttons-section {
+    max-width: 100%;
+    margin-bottom: 2rem;
+    margin-right: 0;
+  }
+  
+  .buttons-section {
+    border-left: none;
+    border-top: 1px solid #e0e0e0;
+    margin-left: 0;
+    padding-top: 1rem;
+  }
+}
+.profile-panel {
+  border: 2px solid #0070f0;
+  border-radius: 8px;
+  background-color: #f8f9fa;
+}
+
+.detail-panel {
+  border: 1px solid #d1d1d1;
+  border-radius: 8px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.info-field {
+  padding: 0.5rem;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.field-value {
+  color: #666666;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+.sapMPanel .sapMPanelHeader {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #e0e0e0;
+  font-weight: bold;
+}

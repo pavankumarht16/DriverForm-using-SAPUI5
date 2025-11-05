@@ -1,0 +1,86 @@
+{
+  "_version": "1.120.0",
+  "sap.app": {
+    "id": "driver.app",
+    "type": "application",
+    "title": "Driver Management",
+    "applicationVersion": {
+      "version": "1.0.0"
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5"
+  },
+  "sap.ui5": {
+    "models": {
+    "driverModel": {
+      "type": "sap.ui.model.json.JSONModel",
+      "uri": "model/drivers.json"
+    }
+  },
+    "rootView": {
+      "viewName": "driver.app.view.Index",
+      "type": "XML",
+      "id": "appView"
+    },
+    "dependencies": {
+      "minUI5Version": "1.120.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.ui.layout": {},
+        "sap.ui.unified": {}
+      }
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "viewPath": "driver.app.view",
+        "controlId": "app",
+        "controlAggregation": "pages",
+        "transition": "slide"
+      },
+      "routes": [
+        {
+          "name": "Index",
+          "pattern": "",
+          "target": "index"
+        },
+        {
+          "name": "Form",
+          "pattern": "form",
+          "target": "form"
+        },
+        {
+          "name": "AllDrivers",
+          "pattern": "drivers",
+          "target": "allDrivers"
+        },
+        {
+          "name": "AllDriversDetails",
+          "pattern": "drivers/{driverId}",
+          "target": "allDriversDetails"
+        }
+      ],
+      "targets": {
+        "index": {
+          "viewName": "Index",
+          "viewLevel": 1
+        },
+        "form": {
+          "viewName": "Form",
+          "viewLevel": 2
+        },
+        "allDrivers": {
+          "viewName": "AllDrivers",
+          "viewLevel": 2
+        },
+        "allDriversDetails": {
+          "viewName": "AllDriversDetails",
+          "viewLevel": 3
+        }
+      }
+    }
+  }
+}

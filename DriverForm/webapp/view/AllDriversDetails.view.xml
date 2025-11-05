@@ -1,0 +1,279 @@
+<mvc:View
+  controllerName="driver.app.controller.AllDriversDetails"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:layout="sap.ui.layout"
+  xmlns:core="sap.ui.core"
+  displayBlock="true"
+>
+  <App id="app">
+    <pages>
+      <Page 
+        title="Driver Details" 
+        showNavButton="true" 
+        navButtonPress="onNavBack"
+        enableScrolling="true">
+        
+        <headerContent>
+          <Button 
+            icon="sap-icon://add" 
+            text="Add Driver" 
+            press="onAddDriver" 
+            type="Emphasized"
+          />
+          <Button 
+            text="Edit Driver" 
+            type="Emphasized" 
+            press="onAddDriver"
+            class="sapUiSmallMarginEnd"/>
+        </headerContent>
+
+        <content>
+          
+          <layout:Grid containerQuery="true" defaultSpan="XL12 L12 M12 S12" class="sapUiSmallMargin">
+            <VBox class="sapUiSmallMargin">
+              <HBox class="sapUiTinyMargin driver-container" width="100%" justifyContent="SpaceBetween">
+                
+                <VBox class="driver-section sapUiSmallMarginEnd" width="100%">
+                  <Title text="Driver Profile" level="H2" class="section-header sapUiSmallMarginBottom"/>
+                  
+                  <HBox alignItems="Center" class="sapUiMediumMargin">
+                    <VBox class="sapUiSmallMarginEnd">
+                      <Avatar
+                        src="{driverModel>driverImage}"
+                        displaySize="XL"
+                        displayShape="Square"
+                        class="sapUiMediumMarginEnd"/>
+                    </VBox>
+                    <VBox>
+                      <Title 
+                        text="{driverModel>firstName} {driverModel>lastName}" 
+                        level="H1"
+                        class="sapUiSmallMarginBottom"/>
+                        
+                        <Label text="First Name:" design="Bold" class="sapUiTinyMarginEnd"/>
+                      <Text text="{driverModel>firstName}"/>
+                      
+                      <HBox alignItems="Center">
+                        <Label text="Status:" design="Bold" class="sapUiTinyMarginEnd"/>
+                        <ObjectStatus 
+                          text="{driverModel>insurance}"
+                          state="{= ${driverModel>insurance} === 'Yes' ? 'Success' : 'Error' }"/>
+                      </HBox>
+                    </VBox>
+                  </HBox>
+                </VBox>
+                
+              </HBox>
+            </VBox>
+          </layout:Grid>
+
+          <!-- Personal Information Card -->
+          <layout:Grid containerQuery="true" defaultSpan="XL12 L12 M12 S12" class="sapUiSmallMargin">
+            <VBox class="sapUiTinyMargin">
+              <HBox class="sapUiTinyMargin driver-container" width="100%" justifyContent="SpaceBetween">
+                
+                <VBox class="driver-section sapUiSmallMarginEnd">
+                  <Title text="Personal Information" level="H2" class="section-header sapUiSmallMarginBottom"/>
+                  
+                  <VBox class="field-group">
+                    <HBox class="field-pair sapUiSmallMarginBottom">
+                      <Label text="First Name:" design="Bold" class="field-label"/>
+                      <Text text="{driverModel>firstName}" class="field-value"/>
+                    </HBox>
+
+                    <HBox class="field-pair sapUiSmallMarginBottom">
+                      <Label text="Last Name:" design="Bold" class="field-label"/>
+                      <Text text="{driverModel>lastName}" class="field-value"/>
+                    </HBox>
+                    
+                    <HBox class="field-pair sapUiSmallMarginBottom">
+                      <Label text="Date of Birth:" design="Bold" class="field-label"/>
+                      <Text text="{driverModel>dob}" class="field-value"/>
+                    </HBox>
+                    
+                    <HBox class="field-pair">
+                      <Label text="Gender:" design="Bold" class="field-label"/>
+                      <Text text="{driverModel>gender}" class="field-value"/>
+                    </HBox>
+                  </VBox>
+                </VBox>
+
+                <!-- Additional Personal Details -->
+                <VBox class="driver-section sapUiSmallMarginEnd">
+                  <Title text="Additional Details" level="H2" class="section-header sapUiSmallMarginBottom"/>
+                  
+                  <VBox class="field-group">
+                    <HBox class="field-pair sapUiSmallMarginBottom">
+                      <Label text="Blood Group:" design="Bold" class="field-label"/>
+                      <Text text="{driverModel>bloodGroup}" class="field-value"/>
+                    </HBox>
+                    
+                    <HBox class="field-pair sapUiSmallMarginBottom">
+                      <Label text="Mobile:" design="Bold" class="field-label"/>
+                      <Text text="{driverModel>mobile}" class="field-value"/>
+                    </HBox>
+                    
+                    <HBox class="field-pair sapUiSmallMarginBottom">
+                      <Label text="Email:" design="Bold" class="field-label"/>
+                      <Text text="{driverModel>email}" class="field-value"/>
+                    </HBox>
+                    
+                    <HBox class="field-pair">
+                      <Label text="Time Zone:" design="Bold" class="field-label"/>
+                      <Text text="{driverModel>timeZone}" class="field-value"/>
+                    </HBox>
+                  </VBox>
+                </VBox>
+
+              </HBox>
+            </VBox>
+          </layout:Grid>
+
+          <!-- Documents Card -->
+          <layout:Grid containerQuery="true" defaultSpan="XL12 L12 M12 S12" class="sapUiSmallMargin">
+            <VBox class="sapUiSmallMargin">
+              <HBox class="sapUiTinyMargin driver-container" width="100%" justifyContent="SpaceBetween">
+                
+                <!-- Documents Section -->
+                <VBox class="driver-section sapUiSmallMarginEnd">
+                  <Title text="Documents" level="H2" class="section-header sapUiSmallMarginBottom"/>
+                  
+                  <VBox class="field-group">
+                    <HBox class="field-pair sapUiSmallMarginBottom">
+                      <Label text="License No:" design="Bold" class="field-label"/>
+                      <Text text="{driverModel>licenseNo}" class="field-value"/>
+                    </HBox>
+                    
+                    <HBox class="field-pair sapUiSmallMarginBottom">
+                      <Label text="Issued On:" design="Bold" class="field-label"/>
+                      <Text text="{driverModel>issuedOn}" class="field-value"/>
+                    </HBox>
+                    
+                    <HBox class="field-pair">
+                      <Label text="Valid Upto:" design="Bold" class="field-label"/>
+                      <Text text="{driverModel>validUpto}" class="field-value"/>
+                    </HBox>
+                  </VBox>
+                </VBox>
+
+                <!-- Vehicle Information -->
+                <VBox class="driver-section sapUiSmallMarginEnd">
+                  <Title text="Vehicle Information" level="H2" class="section-header sapUiSmallMarginBottom"/>
+                  
+                  <VBox class="field-group">
+                    <HBox class="field-pair sapUiSmallMarginBottom">
+                      <Label text="Vehicle No:" design="Bold" class="field-label"/>
+                      <Text text="{driverModel>vehicleNo}" class="field-value"/>
+                    </HBox>
+                    
+                    <HBox class="field-pair">
+                      <Label text="Insurance:" design="Bold" class="field-label"/>
+                      <ObjectStatus 
+                        text="{driverModel>insurance}"
+                        state="{= ${driverModel>insurance} === 'Yes' ? 'Success' : 'Error' }"
+                        class="field-value"/>
+                    </HBox>
+                  </VBox>
+                </VBox>
+
+              </HBox>
+            </VBox>
+          </layout:Grid>
+
+          <!-- Company Information Card -->
+          <layout:Grid containerQuery="true" defaultSpan="XL12 L12 M12 S12" class="sapUiSmallMargin">
+            <VBox class="sapUiSmallMargin">
+              <HBox class="sapUiTinyMargin driver-container" width="100%" justifyContent="SpaceBetween">
+                
+                <!-- Company Info Section -->
+                <VBox class="driver-section sapUiSmallMarginEnd">
+                  <Title text="Company Info" level="H2" class="section-header sapUiSmallMarginBottom"/>
+                  
+                  <VBox class="field-group">
+                    <HBox class="field-pair sapUiSmallMarginBottom">
+                      <Label text="Company:" design="Bold" class="field-label"/>
+                      <Text text="{driverModel>companyName}" class="field-value"/>
+                    </HBox>
+                    
+                    <HBox class="field-pair sapUiSmallMarginBottom">
+                      <Label text="Email:" design="Bold" class="field-label"/>
+                      <Text text="{driverModel>email}" class="field-value"/>
+                    </HBox>
+                    
+                    <HBox class="field-pair sapUiSmallMarginBottom">
+                      <Label text="Date of Joining:" design="Bold" class="field-label"/>
+                      <Text text="{driverModel>dateOfJoining}" class="field-value"/>
+                    </HBox>
+                    
+                    <HBox class="field-pair">
+                      <Label text="Date of Relieving:" design="Bold" class="field-label"/>
+                      <Text text="{driverModel>dateOfRelieving}" 
+                            visible="{= !!${driverModel>dateOfRelieving} }"
+                            class="field-value"/>
+                    </HBox>
+                  </VBox>
+                </VBox>
+
+              </HBox>
+            </VBox>
+          </layout:Grid>
+
+          <!-- Address Information Card -->
+          <layout:Grid containerQuery="true" defaultSpan="XL12 L12 M12 S12" class="sapUiSmallMargin">
+            <VBox class="sapUiSmallMargin">
+              <HBox class="sapUiTinyMargin driver-container" width="100%" justifyContent="SpaceBetween">
+                
+                <!-- Address Information Section -->
+                <VBox class="driver-section sapUiSmallMarginEnd">
+                  <Title text="Address Information" level="H2" class="section-header sapUiSmallMarginBottom"/>
+                  
+                  <VBox class="field-group">
+                    <HBox class="field-pair sapUiSmallMarginBottom">
+                      <Label text="Street:" design="Bold" class="field-label"/>
+                      <Text text="{driverModel>street}" class="field-value"/>
+                    </HBox>
+                    
+                    <HBox class="field-pair sapUiSmallMarginBottom">
+                      <Label text="House No:" design="Bold" class="field-label"/>
+                      <Text text="{driverModel>houseNo}" class="field-value"/>
+                    </HBox>
+                    
+                    <HBox class="field-pair sapUiSmallMarginBottom">
+                      <Label text="City:" design="Bold" class="field-label"/>
+                      <Text text="{driverModel>city}" class="field-value"/>
+                    </HBox>
+                    
+                    <HBox class="field-pair">
+                      <Label text="Postal Code:" design="Bold" class="field-label"/>
+                      <Text text="{driverModel>postalCode}" class="field-value"/>
+                    </HBox>
+                  </VBox>
+                </VBox>
+
+                <!-- Location Information -->
+                <VBox class="driver-section sapUiSmallMarginEnd">
+                  <Title text="Location Details" level="H2" class="section-header sapUiSmallMarginBottom"/>
+                  
+                  <VBox class="field-group">
+                    <HBox class="field-pair sapUiSmallMarginBottom">
+                      <Label text="State:" design="Bold" class="field-label"/>
+                      <Text text="{driverModel>state}" class="field-value"/>
+                    </HBox>
+                    
+                    <HBox class="field-pair">
+                      <Label text="Country:" design="Bold" class="field-label"/>
+                      <Text text="{driverModel>country}" class="field-value"/>
+                    </HBox>
+                  </VBox>
+                </VBox>
+
+              </HBox>
+            </VBox>
+          </layout:Grid>
+
+        </content> 
+      </Page>
+    </pages>
+  </App>
+</mvc:View>
